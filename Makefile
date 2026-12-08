@@ -60,7 +60,7 @@ guard-python:
 	@$(UV) python tools/guard_python.py
 
 # One-time bootstrap on a fresh clone: materialize .venv from uv.lock, including
-# the dev group (black, ruff, mypy). Nothing is installed globally.
+# the dev group (black, ruff, ty). Nothing is installed globally.
 setup:
 	@command -v uv >/dev/null 2>&1 || { echo "setup: uv not found on PATH." >&2; echo "setup: install uv (https://docs.astral.sh/uv/); the exact required release is" >&2; echo "setup: required-version in pyproject.toml, and uv refuses to run against any other." >&2; exit 2; }
 	uv sync --locked
@@ -74,7 +74,7 @@ check: guard-python
 lint: guard-python
 	$(UV) black --check .
 	$(UV) ruff check .
-	$(UV) mypy .
+	$(UV) ty check
 
 # Regenerate the detector registry tables and the per-detector config manifest
 # from tools/detector_spec.yaml (the single source of truth).
@@ -212,7 +212,7 @@ help:
 	@echo "  make help            this list (a bare 'make' exits 2 with this line on stderr)"
 	@echo "  make setup           materialize .venv from uv.lock (uv sync --locked)"
 	@echo "  make check           run the docs quality gate (tools/doccheck.py)"
-	@echo "  make lint            black, ruff, and mypy over the whole repository"
+	@echo "  make lint            black, ruff, and ty over the whole repository"
 	@echo "  make detectors       regenerate registry tables + config manifest from the spec"
 	@echo "  make exercise        run the replay contract self-tests and validate the design-time inventory stack replay contract"
 	@echo "  make test-tools      self-tests + fuzzers for the Python tooling"

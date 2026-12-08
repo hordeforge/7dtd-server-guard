@@ -194,7 +194,7 @@ def check_deep_nesting() -> None:
     deep: dict[str, Any] = {"type": "object"}
     node = deep
     for _ in range(4 * sv.MAX_SCHEMA_DEPTH):
-        child = {"type": "object"}
+        child: dict[str, Any] = {"type": "object"}
         node["properties"] = {"a": child}
         node = child
     deep_inst: dict[str, Any] = {}

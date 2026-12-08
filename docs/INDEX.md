@@ -57,7 +57,7 @@ bug to fix in the same change.
 ├── LICENSE                    AGPL-3.0
 ├── Makefile                   setup, docs gate, lint, tool tests (make help)
 ├── pyproject.toml             tool dependencies and black config (uv, uv.lock)
-├── ruff.toml, mypy.ini        lint and type-check settings (make lint)
+├── ruff.toml, ty.toml        lint and type-check settings (make lint)
 ├── .python-version            pinned interpreter version; uv installs exactly it
 ├── .github/                   CI workflow, dependabot, design-contract review document
 ├── config/

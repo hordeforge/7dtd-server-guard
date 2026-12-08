@@ -60,7 +60,7 @@ COMPONENT_TYPE = "library"
 # never installs, so it has no purl and never appears in `components`.
 ROOT_COMPONENT_TYPE = "application"
 # CycloneDX has no field for "installed only for the developer toolchain".
-# The distinction is real here (black and mypy run nowhere but this repo's gate),
+# The distinction is real here (black and ty run nowhere but this repo's gate),
 # so it rides in a namespaced property that any consumer ignores it it does not
 # know, rather than being flattened away.
 SCOPE_PROPERTY = "cdx:guard:dependency-scope"

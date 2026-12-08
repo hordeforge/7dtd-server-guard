@@ -349,7 +349,7 @@ family in DETECTORS.md. None is demonstrated here, and none is mitigated by ship
   fixture. What is not written down anywhere is the internal path: which phase absorbs a reported
   finding, and what the reporter is told after triage. Inventing that here would be worse than
   the gap.
-- **Release gates.** `make ci` is the gate (black, ruff, mypy, doccheck, replay contract,
+- **Release gates.** `make ci` is the gate (black, ruff, ty, doccheck, replay contract,
   self-tests, fuzzers) and runs in CI (`.github/workflows/ci.yml:57`).
 - **Owner and cadence.** Not defined in this repository. The last-reviewed date at the top of this
   document is the only freshness signal here; if you add a cadence, add the person or team that

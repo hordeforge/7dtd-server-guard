@@ -30,7 +30,7 @@ Canonical modding guide: [MODDING_BEST_PRACTICES.md](https://github.com/hordefor
 The documents in `docs/` (indexed in `docs/INDEX.md`) and the phase gates in `TODO.md` are the
 design contract. Update them when evidence changes an assumption; record why in
 `docs/DECISIONS.md`. Run `make check` before opening a docs change and `make ci`
-(gate plus black, ruff, mypy, and the fuzzers) before touching `tools/`.
+(gate plus black, ruff, ty, and the fuzzers) before touching `tools/`.
 
 
 ## Stock-game research -> 7dtd-engine-research
@@ -42,3 +42,7 @@ analysis, and engine cost/loop RE. This repo owns server-side validation and exp
 it does not host stock-game RE docs or dumpers. When RE is needed, add it
 under `../7dtd-engine-research/` and link back. How to RE:
 [`../7dtd-engine-research/docs/meta/re-methodology.md`](../7dtd-engine-research/docs/meta/re-methodology.md).
+
+## Python type checking
+
+Use `ty` for local Python type checking. Run `uvx ty check` on the relevant paths from the project root, or `uv run ty check` if the project already pins `ty`.

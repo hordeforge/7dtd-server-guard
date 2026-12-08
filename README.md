@@ -109,7 +109,7 @@ Loop:
   chain, the replay contract vector, the release version against the newest CHANGELOG
   entry, and the documented folder structure). Run before opening
   any change.
-- `make lint`: black, ruff, and mypy over the whole repository.
+- `make lint`: black, ruff, and ty over the whole repository.
 - `make detectors`: re-render the detector registry tables and the per-detector config
   manifest from `tools/detector_spec.yaml` (the single source of truth for detectors).
 - `make exercise`: run the replay contract self-tests, then validate the design-time

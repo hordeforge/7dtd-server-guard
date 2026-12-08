@@ -21,7 +21,7 @@ Nothing is installed globally: `make setup` materializes `.venv/` inside the clo
 ```
 make setup      # uv sync --locked, once per clone
 make check      # docs quality gate: run before opening a change
-make lint       # black, ruff, mypy over the whole repository
+make lint       # black, ruff, ty over the whole repository
 make exercise   # replay contract self-tests plus the design-time trace
 make test-tools # self-tests and fuzzers for the shipped tooling (takes minutes)
 make sbom       # CycloneDX 1.6 inventory rendered from uv.lock

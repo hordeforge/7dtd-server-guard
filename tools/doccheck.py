@@ -1536,7 +1536,7 @@ def check_test_harness_registry() -> list[str]:
 IMPORT_NAME_ALIASES = {"pyyaml": "yaml"}
 
 # Stub-only distributions carry type information for a runtime package and are never
-# imported by name; mypy resolves them from the normalized distribution name. They
+# imported by name; ty resolves them from the normalized distribution name. They
 # are exempt from the import side of the check for that reason.
 STUB_DIST_PREFIX = "types-"
 STUB_DIST_SUFFIX = "-stubs"
@@ -1603,7 +1603,7 @@ def _dependency_issues(groups: dict[str, list[str]], imports: set[str], makefile
     code stopped needing.
 
     The Makefile is the usage site for a distribution run as a console script
-    (black, ruff, mypy), which is what the import set cannot see. It is matched
+    (black, ruff, ty), which is what the import set cannot see. It is matched
     by name anywhere in the text, so a dependency named in a comment counts as
     used: the cost of that miss is a stale declaration surviving one more
     release, against the cost of failing the gate over a run that is still there.
