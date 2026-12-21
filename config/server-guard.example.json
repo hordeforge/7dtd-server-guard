@@ -3,7 +3,7 @@
   "enabled": true,
   "emergencyDisable": false,
   "buildPin": {
-    "buildId": "3.4.0-b10",
+    "buildId": "3.5.0-b16",
     "policy": "observe-else"
   },
   "modes": {

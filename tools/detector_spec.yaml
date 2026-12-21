@@ -67,7 +67,7 @@ detectors:
       - {name: prefab_edit_authority, authority: server-derived, role: decision}
     algorithm: |
       Compare the upload's libraryId with the sender's own player library id, and admit a
-      prefab library only while prefab-edit mode is active. V3.4.0 performs neither check:
+      prefab library only while prefab-edit mode is active. V3.5.0 performs neither check:
       ProcessSignReceived never reads Sender and StorePlayerSignBlob validates only that the
       id parses as a player id, so a client can create a new guid or overwrite an existing
       guid in another player's library, with any sharing value; the server persists the blob
@@ -92,7 +92,7 @@ detectors:
       - {name: sender_player_id, authority: server-derived, role: decision}
       - {name: drone_owner_id, authority: server-derived, role: decision}
     algorithm: |
-      Compare the request body's playerId with the sender's own player id. V3.4.0 resolves
+      Compare the request body's playerId with the sender's own player id. V3.5.0 resolves
       the id from the package body and passes it to DroneManager.RecoverDroneForPlayer,
       which scans the active and unloaded drone lists for that player's id, teleports the
       drone to the player, and triggers a save. ProcessPackage never compares the id with
@@ -589,7 +589,7 @@ detectors:
 
   # ---------------------------------------------------------------- inventory (phase 7)
   - id: inventory.delta
-    seam: "NetPackagePlayerInventory (inventory, bag, and equipment blobs), NetPackageDropItemsContainer, NetPackageItemDrop, NetPackageBag; the transactional-inventory layer has been gone since V3.3.0 and remains gone in V3.4.0"
+    seam: "NetPackagePlayerInventory (inventory, bag, and equipment blobs), NetPackageDropItemsContainer, NetPackageItemDrop, NetPackageBag; the transactional-inventory layer has been gone since V3.3.0 and remains gone in V3.5.0"
     family: inventory
     phase: 7
     ceiling: Strong
@@ -634,7 +634,7 @@ detectors:
     fixtures: [normal, violation]
 
   - id: inventory.craft
-    seam: "craft/recipe/workstation-queue seam (at risk: no craft package in the V3.4.0 census)"
+    seam: "craft/recipe/workstation-queue seam (at risk: no craft package in the V3.5.0 census)"
     family: inventory
     phase: 7
     ceiling: Hard
@@ -648,7 +648,7 @@ detectors:
       At-risk seam: the package census shows no craft/recipe/workstation-queue package;
       backpack crafting appears client-local and workstations sync as opaque tile-entity
       blobs. The transactional-inventory layer that once carried container moves has been
-      gone since V3.3.0 and remains gone at V3.4.0, so craft attribution would have to come
+      gone since V3.3.0 and remains gone at V3.5.0, so craft attribution would have to come
       from the whole-container inventory blob. If Phase 1 finds no seam, this detector is
       deferred and its coverage degrades to inventory.delta.
     state: "Craft transaction state machine (only if the seam exists)."
@@ -656,7 +656,7 @@ detectors:
     fixtures: [normal, violation, rollback]
 
   - id: inventory.replay
-    seam: "at risk: no per-transaction package in the V3.4.0 census; transaction ids went with the removed transactional-inventory layer"
+    seam: "at risk: no per-transaction package in the V3.5.0 census; transaction ids went with the removed transactional-inventory layer"
     family: inventory
     phase: 7
     ceiling: Hard
@@ -669,7 +669,7 @@ detectors:
     algorithm: |
       Session-scoped idempotency cache: a replayed transaction is a no-op (the second
       application is rejected without state change). The verdict depends only on the
-      server's cache. V3.3.0 removed the transactional-inventory layer and V3.4.0 did not
+      server's cache. V3.3.0 removed the transactional-inventory layer and V3.5.0 did not
       restore it, so there is no transaction id to key this on until Phase 1 re-derives a
       seam from the whole-container upload.
     state: "Per-session bounded transaction-id cache with replay-window expiry."
@@ -680,7 +680,7 @@ detectors:
     fixtures: [normal, violation, reconnect-duplicate-session]
 
   - id: inventory.container_race
-    seam: "at risk: no per-transaction atomic slot check in the V3.4.0 census (transactional-inventory layer removed)"
+    seam: "at risk: no per-transaction atomic slot check in the V3.5.0 census (transactional-inventory layer removed)"
     family: inventory
     phase: 7
     ceiling: Hard
@@ -694,7 +694,7 @@ detectors:
       The server atomically checks slot ownership and container version; a racing request
       fails without state change, so the victim accrues nothing (POLICY.md attribution).
       Post-transaction conservation re-verifies the ledger. V3.3.0 removed the
-      transactional-inventory layer and V3.4.0 did not restore it, so Phase 1 must re-derive
+      transactional-inventory layer and V3.5.0 did not restore it, so Phase 1 must re-derive
       whether a server-side atomic check still exists for container moves.
     state: "Container version counters."
     contexts: [concurrent-moves, split-merge, second-player-race]

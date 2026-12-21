@@ -13,7 +13,7 @@ see note).
 ## D-01: Pin one game build and fail open
 
 - **Status:** accepted; the one-build fail-open rule binds, its build pin is superseded by
-  D-20 (V3.4.0 (b10)).
+  D-21 (V3.5.0 (b16)).
 - **Decision:** Target exactly one 7 Days to Die dedicated build at a time, Unity Mono. Every
   Harmony hook resolves exact type, full signature, parameter roles, return type, and
   metadata token against that build and self-disables on mismatch. Other builds load in
@@ -169,7 +169,7 @@ see note).
 - **Status:** accepted.
 - **Decision:** Combat validators hook both `NetPackageDamageEntity` and
   `NetPackageRangeCheckDamageEntity`; a validator on one path only protects nothing. Both
-  seams are the two damage paths named in the V3.4.0 netpackage census (D-20).
+  seams are the two damage paths named in the V3.5.0 netpackage census (D-21).
 - **Alternatives:** Hook the common post-damage sink only (rejected: the range-check path
   bypasses the sink; the at-risk seam list names it).
 - **Consequence:** RESEARCH.md open question, SIGNALS.md -> Correlation graph, TODO.md Phase 6,
@@ -276,8 +276,8 @@ see note).
 
 ## D-20: Re-pin the supported build to V3.4.0 (b10)
 
-- **Status:** accepted. Supersedes the build pin in D-19; D-01's one-build fail-open rule is
-  unchanged.
+- **Status:** superseded by D-21 (V3.5.0 (b16)). Its b10 claims stay as history. It superseded
+  the build pin in D-19, and D-01's one-build fail-open rule is unchanged.
 - **Decision:** The pinned build is 7 Days to Die dedicated V3.4.0 (b10), Unity Mono, the build
   installed locally. `buildPin.buildId` defaults to `3.4.0-b10` (SCHEMAS.md, config v1), and the
   Phase 1 surface inventory, hook manifest, and metadata tests verify against it.
@@ -301,6 +301,46 @@ see note).
   `inventory.container_race` stay at risk. The id table is measured through a live stock join
   but stays scoped to the stock build and mod stack it was measured on. The V3.0.1, V3.1.0,
   V3.2.0, and V3.3.0 narratives stay as historical evidence.
+
+## D-21: Re-pin the supported build to V3.5.0 (b16)
+
+- **Status:** accepted. Supersedes the build pin in D-20; D-01's one-build fail-open rule is
+  unchanged.
+- **Decision:** The pinned build is 7 Days to Die dedicated V3.5.0 (b16), Unity Mono, the build
+  installed locally. `buildPin.buildId` defaults to `3.5.0-b16` (SCHEMAS.md, config v1), and the
+  Phase 1 surface inventory, hook manifest, and metadata tests verify against it.
+- **Alternatives:** Stay on V3.4.0 (b10) (rejected: it is no longer the build the project runs);
+  hardcode a per-build package-id table (rejected: registration ids are derived from metadata
+  order, so a mod assembly shifts every id after it and no table is stable).
+- **Consequence:** RESEARCH.md -> Local evidence points at the V3.5.0 netpackage census
+  (194 types, 190 registered ids) as the seam source for `tools/detector_spec.yaml`. The
+  registered package set is unchanged from V3.4.0: no package was added or removed and the
+  metadata order is identical, so the V3.4.0 measured id table still describes the registry
+  and the V3.5.0 file-order probe is byte-identical. Every seam named at b10 survives: the
+  50 referenced package types keep their full method-signature sets, and the non-package hook
+  targets keep their instruction counts (`ConnectionManager.ProcessPackages` IL 116,
+  `SignDataManager.ProcessSignReceived` IL 31, `StorePlayerSignBlob` IL 19,
+  `LockManager.ProcessRequest` IL 19, `DroneManager.RecoverDroneForPlayer` IL 157). One seam
+  body changed: `NetPackageVehicleDataSync.ProcessPackage` drops from 113 to 108 IL
+  instructions, so an instruction-anchored patch of it must re-anchor while the
+  exact-signature hook still resolves. `NetPackageSetBlock.ProcessPackage` remains at 34 IL.
+  `NetPackageAddRemoveBuff` gained a trailing `instigatorItemName` string (`Setup` 20 to 23,
+  `read` 25 to 29, `write` 28 to 36, `ProcessPackage` 72 to 82 IL), a wire-breaking layout
+  change for a mixed-build peer whose lengths disagree, so `protocol.malformed` at the
+  decode boundary covers it; it is not otherwise a detector seam. `NetPackageWorldTime`
+  changed body by one IL instruction. V3.5.0 also reworks chunk regeneration diagnostics
+  (`ChunkCluster.ChunkState` removed, `UpdateRegenerationDiagnostic` added,
+  `ChunkManager.DetermineChunksToLoad` per-chunk timestamp writes removed,
+  `ChunkProviderGenerateWorld` per-chunk diagnostic writes added), moves console debug
+  output from `ConsoleCmdLogFellThroughWorldDebugInfo` to
+  `ConsoleCmdLogChunkGenerationDebugInfo`, and migrates many error logs to
+  `Log.Exception(ex, msg, subsystem, SdtdErrorCodes)`. `EntityAlive.DamageEntity` is
+  unchanged, so the damage hook targets hold. The transactional-inventory layer is still
+  absent, so `inventory.replay` and `inventory.container_race` stay at risk. Handshake
+  versions are `1 3.50.16` / `V 3.50.16` / `V 3.5.0`, save format versions are unchanged
+  (23/62/6/38/2/20), and the dedicated server does not load the new `Kraken` platform
+  backend. The V3.0.1, V3.1.0, V3.2.0, V3.3.0, and V3.4.0 narratives stay as historical
+  evidence.
 
 ## Decision process
 

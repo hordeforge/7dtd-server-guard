@@ -28,7 +28,7 @@
       "properties": {
         "buildId": {
           "type": "string",
-          "default": "3.4.0-b10"
+          "default": "3.5.0-b16"
         },
         "policy": {
           "const": "observe-else",

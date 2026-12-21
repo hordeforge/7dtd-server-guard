@@ -10,6 +10,22 @@ this file and are described only by their git tags.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-21
+
+### Changed
+
+- Retarget the pinned build from V3.4.0 (b10) to V3.5.0 (b16) in the config schema default,
+  the example config, the evidence and replay samples, the metadata-test README, and the
+  design contract. The new pin is D-21 in `docs/DECISIONS.md`.
+- Re-verify the detector seams against the V3.5.0 netpackage census (194 types, 190
+  registered ids, unchanged from V3.4.0). Every seam named at b10 survives with the same
+  signature set. `NetPackageVehicleDataSync.ProcessPackage` changed body (113 to 108 IL
+  instructions), so an instruction-anchored patch of it must re-anchor; the exact-signature
+  hook still resolves. The non-package hook targets keep their instruction counts.
+  `NetPackageAddRemoveBuff` gained a trailing `instigatorItemName` string, a wire-breaking
+  layout change between b10 and b16 that the decode-boundary seam covers.
+- Record the V3.5.0 wire, handshake, chunk-diagnostics, console-command, and log-format
+  deltas in `docs/RESEARCH.md` and the hook-target re-check in `docs/DECISIONS.md` D-21.
 ## [0.7.0] - 2026-11-05
 
 ### Added

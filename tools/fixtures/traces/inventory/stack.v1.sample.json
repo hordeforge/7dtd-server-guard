@@ -3,12 +3,12 @@
   "traceId": "inventory.stack.contract-v1",
   "detectorId": "inventory.stack",
   "seed": 74071,
-  "build": {"gameVersion": "V3.4.0-b10", "hookManifestHash": "UNVERIFIED"},
+  "build": {"gameVersion": "V3.5.0-b16", "hookManifestHash": "UNVERIFIED"},
   "mode": "observe",
   "determinism": {
     "startUtc": "2026-07-21T12:00:00.000Z",
     "startMonotonicMs": 0,
-    "fingerprint": "fe89469021f07300d1b2344d8857593c5234186f052952cceb3d763e3258ec4e"
+    "fingerprint": "ec6ebe57095c50354bb550b5cbf0bc9062b85c97025b2f10bbc683d800689d41"
   },
   "workBudget": {"maxEvents": 4, "maxStateEntries": 8, "maxWorkUnits": 32},
   "cases": [

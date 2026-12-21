@@ -12,7 +12,7 @@ produces). They are separated below on purpose.
 ## Supported build
 
 Server Guard targets exactly one build until a compatibility matrix exists: **7 Days to Die
-dedicated V3.4.0 (b10), Unity Mono** (re-pinned from V3.3.0 (b18); DECISIONS.md D-20). Every Harmony hook is pinned to this build's method
+dedicated V3.5.0 (b16), Unity Mono** (re-pinned from V3.4.0 (b10); DECISIONS.md D-21). Every Harmony hook is pinned to this build's method
 signatures and metadata tokens and fails open on mismatch. Other builds load in observe-only with
 all hooks that fail signature resolution disabled.
 

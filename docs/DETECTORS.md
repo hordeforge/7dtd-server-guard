@@ -167,9 +167,9 @@ for a mode raise until its declared fixture set is green in observe mode.
 | `availability.cost` | X | X | X |  |  |  |  |  |
 | `availability.churn` | X | X |  | X |  |  |  |  |
 
-## Seam map (V3.4.0 census candidates)
+## Seam map (V3.5.0 census candidates)
 
-Candidate authoritative seams from `7dtd-engine-research/il/netpackages-v3.4.0/INDEX.md`
+Candidate authoritative seams from `7dtd-engine-research/il/netpackages-v3.5.0/INDEX.md`
 (194 types, 190 registered ids) and the protocol narratives; every seam is verified
 in Phase 1 before a hook is written. Declared per detector in
 `tools/detector_spec.yaml`.
@@ -203,11 +203,11 @@ in Phase 1 before a hook is written. Declared per detector in
 | `progression.xp_rate` | NetPackageEntityAddExpServer |
 | `progression.skill_prereq` | NetPackageEntitySetSkillLevelServer |
 | `progression.health_stamina` | NetPackageEntityStatChanged, NetPackageEntityStatsBuff, NetPackageGameStats |
-| `inventory.delta` | NetPackagePlayerInventory (inventory, bag, and equipment blobs), NetPackageDropItemsContainer, NetPackageItemDrop, NetPackageBag; the transactional-inventory layer has been gone since V3.3.0 and remains gone in V3.4.0 |
+| `inventory.delta` | NetPackagePlayerInventory (inventory, bag, and equipment blobs), NetPackageDropItemsContainer, NetPackageItemDrop, NetPackageBag; the transactional-inventory layer has been gone since V3.3.0 and remains gone in V3.5.0 |
 | `inventory.stack` | NetPackagePlayerInventory (container blobs), NetPackageBag, NetPackageDropItemsContainer, NetPackageItemDrop |
-| `inventory.craft` | craft/recipe/workstation-queue seam (at risk: no craft package in the V3.4.0 census) |
-| `inventory.replay` | at risk: no per-transaction package in the V3.4.0 census; transaction ids went with the removed transactional-inventory layer |
-| `inventory.container_race` | at risk: no per-transaction atomic slot check in the V3.4.0 census (transactional-inventory layer removed) |
+| `inventory.craft` | craft/recipe/workstation-queue seam (at risk: no craft package in the V3.5.0 census) |
+| `inventory.replay` | at risk: no per-transaction package in the V3.5.0 census; transaction ids went with the removed transactional-inventory layer |
+| `inventory.container_race` | at risk: no per-transaction atomic slot check in the V3.5.0 census (transactional-inventory layer removed) |
 | `inventory.quality` | NetPackagePlayerInventory (container blobs), NetPackageBag, NetPackageDropItemsContainer |
 | `inventory.trader` | NetPackageTraderData (sync only; no price/currency transaction package in the census) |
 | `inventory.rollback` | save epoch / NetPackagePlayerDisconnect / reconnect handlers |
