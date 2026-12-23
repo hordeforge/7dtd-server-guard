@@ -1948,7 +1948,7 @@ def _dependency_self_test() -> list[str]:
     return errs
 
 
-_PINNED_PYPROJECT = '[tool.uv]\nrequired-version = "==0.12.13"\n'
+_PINNED_PYPROJECT = '[tool.uv]\nrequired-version = "==0.14.0"\n'
 _PINNED_WORKFLOW = (
     "jobs:\n"
     "  gate:\n"
@@ -1960,7 +1960,7 @@ _PINNED_WORKFLOW = (
     "      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n"
     "      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1\n"
     "        with:\n"
-    '          version: "0.12.13"\n'
+    '          version: "0.14.0"\n'
 )
 _PINNED_MAKEFILE = (
     "UV := uv run --locked\n\nsetup:\n\tuv sync --locked\n\n"
@@ -1981,9 +1981,9 @@ def _toolchain_pin_self_test() -> list[str]:
         (
             "CI installs a uv release pyproject does not require",
             _PINNED_PYPROJECT,
-            _PINNED_WORKFLOW.replace('"0.12.13"', '"0.12.99"'),
+            _PINNED_WORKFLOW.replace('"0.14.0"', '"0.14.99"'),
             _PINNED_MAKEFILE,
-            "ci.yml: setup-uv installs uv 0.12.99",
+            "ci.yml: setup-uv installs uv 0.14.99",
         ),
         (
             "a required-version that is not an exact release pin",

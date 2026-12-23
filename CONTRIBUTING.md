@@ -5,7 +5,7 @@ is gated separately by `make check`; this file is the runnable contract.
 
 ## Prerequisites
 
-- [uv](https://docs.astral.sh/uv/) 0.12.13, the release `required-version` pins under
+- [uv](https://docs.astral.sh/uv/) 0.14.0, the release `required-version` pins under
   `[tool.uv]` in [pyproject.toml](pyproject.toml) and the release CI installs. uv refuses to
   run against any other release and names the one it wants, so the pin is checked by the
   tool rather than by the reader. It installs the exact interpreter version pinned in

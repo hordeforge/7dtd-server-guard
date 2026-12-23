@@ -10,6 +10,10 @@ this file and are described only by their git tags.
 
 ## [Unreleased]
 
+### Changed
+
+- The pinned uv is 0.14.0 (was 0.12.13).
+
 ## [0.8.0] - 2026-12-21
 
 ### Changed
