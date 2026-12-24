@@ -56,8 +56,8 @@ bug to fix in the same change.
 ├── SECURITY.md                vulnerability reporting and disclosure
 ├── LICENSE                    AGPL-3.0
 ├── Makefile                   setup, docs gate, lint, tool tests (make help)
-├── pyproject.toml             tool dependencies and black config (uv, uv.lock)
-├── ruff.toml, ty.toml        lint and type-check settings (make lint)
+├── pyproject.toml             tool dependencies (uv, uv.lock)
+├── ruff.toml, ty.toml        lint, format and type-check settings (make lint)
 ├── .python-version            pinned interpreter version; uv installs exactly it
 ├── .github/                   CI workflow, dependabot, design-contract review document
 ├── config/
