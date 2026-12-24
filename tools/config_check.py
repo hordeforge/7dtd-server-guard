@@ -235,8 +235,7 @@ def registry_errors(config: Json) -> list[str]:
                 continue
             known = manifest.get(did, {})
             out.extend(
-                f"thresholds {did}.{key} is not declared in "
-                f"config/detector-config-manifest.json"
+                f"thresholds {did}.{key} is not declared in config/detector-config-manifest.json"
                 for key in sorted(str(k) for k in thresholds[did])
                 if key not in known
             )

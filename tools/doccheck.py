@@ -1722,8 +1722,7 @@ def _toolchain_pin_issues(pyproject: str, workflow: str, makefile: str) -> list[
         out.append("ci.yml: astral-sh/setup-uv names no uv release to install")
     elif installed.group(1) != pinned:
         out.append(
-            f"ci.yml: setup-uv installs uv {installed.group(1)}, "
-            f"pyproject.toml requires {pinned}"
+            f"ci.yml: setup-uv installs uv {installed.group(1)}, pyproject.toml requires {pinned}"
         )
     for action in re.findall(r"^\s*-?\s*uses:\s*(\S+)", workflow, re.MULTILINE):
         ref = action.partition("@")[2]
