@@ -688,8 +688,7 @@ def _tamper_test(recs: list[Record]) -> list[str]:
     ).errors
     if len(tail_errors) != 1:
         errs.append(
-            "self-test: tampered record inside a non-first segment went unchecked: "
-            f"{tail_errors}"
+            f"self-test: tampered record inside a non-first segment went unchecked: {tail_errors}"
         )
     return errs
 
